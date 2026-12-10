@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
             <span className="text-[10px] text-slate-500 font-medium">by Hung Pham</span>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Nền tảng kiểm tra phần cứng thiết bị và bộ tiện ích trực tuyến 49 công cụ mạnh mẽ, nhanh chóng, bảo mật tuyệt đối 100% tại trình duyệt.
+            Nền tảng kiểm tra phần cứng thiết bị và bộ tiện ích trực tuyến 50 công cụ mạnh mẽ, nhanh chóng, bảo mật tuyệt đối 100% tại trình duyệt.
           </p>
           <div className="flex items-center gap-2 text-xs text-emerald-400 pt-1">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />

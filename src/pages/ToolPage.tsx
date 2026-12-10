@@ -46,7 +46,7 @@ import {
 import {
   NumberToWordsTool, PercentageTool, WordCounterTool, CaseConverterTool,
   SlugGeneratorTool, TextCleanerTool, UnitConverterTool, DateCalculatorTool,
-  PasswordGeneratorTool, ColorPickerTool, JsonFormatterTool
+  PasswordGeneratorTool, ColorPickerTool, JsonFormatterTool, LunarCalendarTool
 } from '../components/tools/UtilityTools';
 
 export const ToolPage: React.FC = () => {
@@ -133,6 +133,7 @@ export const ToolPage: React.FC = () => {
       case 'utilities/password-generator': return <PasswordGeneratorTool />;
       case 'utilities/color-picker': return <ColorPickerTool />;
       case 'utilities/json-formatter': return <JsonFormatterTool />;
+      case 'utilities/lunar-calendar': return <LunarCalendarTool />;
 
       default:
         return <div className="p-8 text-center text-slate-400">Công cụ đang được chuẩn bị.</div>;

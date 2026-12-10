@@ -34,7 +34,7 @@ export const Header: React.FC = () => {
                   Omni Tool
                 </span>
                 <span className="px-1.5 py-0.2 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold border border-emerald-500/30 rounded">
-                  49 TOOLS
+                  50 TOOLS
                 </span>
               </div>
               <p className="text-[10px] text-slate-400 -mt-0.5 hidden sm:block">Hiểu rõ thiết bị · Kiểm tra trực tiếp</p>

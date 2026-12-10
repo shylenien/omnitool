@@ -20,7 +20,7 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 max-w-3xl mx-auto space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>49 CÔNG CỤ HOÀN TOÀN MIỄN PHÍ · CHẠY TRỰC TIẾP TRÊN TRÌNH DUYỆT</span>
+            <span>50 CÔNG CỤ HOÀN TOÀN MIỄN PHÍ · CHẠY TRỰC TIẾP TRÊN TRÌNH DUYỆT</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">

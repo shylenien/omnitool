@@ -1,6 +1,6 @@
-# Omni Tool - 49 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by Hung Pham
+# Omni Tool - 50 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by Hung Pham
 
-Website kiểm tra thiết bị, màn hình, bàn phím (có Numpad), chuột, âm thanh, camera, hệ thống và bộ tiện ích trực tuyến với đầy đủ **49 công cụ**, xây dựng trên nền tảng **React 18 + Vite + Tailwind CSS + Lucide Icons**. Hoàn toàn không cần thiết bị tay cầm ngoại vi.
+Website kiểm tra thiết bị, màn hình, bàn phím (có Numpad), chuột, âm thanh, camera, hệ thống và bộ tiện ích trực tuyến với đầy đủ **50 công cụ**, xây dựng trên nền tảng **React 18 + Vite + Tailwind CSS + Lucide Icons**. Hoàn toàn không cần thiết bị tay cầm ngoại vi.
 
 ---
 
@@ -20,7 +20,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 
 ---
 
-## 🛠️ Trọn Bộ 49 Công Cụ Đã Hoàn Thiện
+## 🛠️ Trọn Bộ 50 Công Cụ Đã Hoàn Thiện
 
 ### 1. Màn hình (Screen - 11 tools)
 * `refresh-rate`: Đo tần số quét (Hz) màn hình thực tế bằng `requestAnimationFrame`.
@@ -74,7 +74,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 * `storage`: Kiểm tra dung lượng bộ nhớ khả dụng của trình duyệt (Storage Quota).
 * `fullscreen`: Thử nghiệm vào và thoát chế độ toàn màn hình không viền.
 
-### 8. Tiện ích thường ngày (Utilities - 11 tools)
+### 8. Tiện ích thường ngày (Utilities - 12 tools)
 * `number-to-words`: Chuyển đổi số nguyên và số tiền VNĐ thành chữ tiếng Việt chuẩn.
 * `percentage`: Máy tính phần trăm đa năng (A% của B, tỷ lệ tăng giảm...).
 * `word-counter`: Đếm từ, ký tự (có/không khoảng trắng), số dòng và thời gian đọc.
@@ -86,6 +86,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 * `password-generator`: Tạo ngẫu nhiên mật khẩu mạnh theo độ dài, ký tự đặc biệt và đo độ an toàn.
 * `color-picker`: Bảng chọn màu trực quan, trích xuất và chuyển đổi tức thì giữa HEX, RGB, HSL.
 * `json-formatter`: Kiểm tra lỗi cú pháp, làm đẹp (Format indent) hoặc nén (Minify) chuỗi dữ liệu JSON.
+* `lunar-calendar`: Xem Âm Lịch Việt Nam, lịch tháng/năm, đổi ngày và tra cứu ngày lễ (nhúng từ `projects/amlichvn`).
 
 ---
 

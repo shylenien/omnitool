@@ -407,7 +407,7 @@ export const TOOLS: Tool[] = [
     icon: 'Maximize2'
   },
 
-  // --- TIỆN ÍCH (11) ---
+  // --- TIỆN ÍCH (12) ---
   {
     id: 'utilities-number-to-words',
     slug: 'number-to-words',
@@ -508,5 +508,15 @@ export const TOOLS: Tool[] = [
     shortDesc: 'Kiểm tra lỗi cú pháp, làm đẹp (Format indent) hoặc nén (Minify) chuỗi dữ liệu JSON.',
     badge: '{ }',
     icon: 'Code2'
+  },
+  {
+    id: 'utilities-lunar-calendar',
+    slug: 'lunar-calendar',
+    category: 'utilities',
+    title: 'Âm Lịch Việt Nam',
+    shortDesc: 'Xem lịch Âm - Dương, lịch năm, đổi ngày và tra cứu ngày lễ Việt Nam.',
+    badge: 'Âm · Dương',
+    icon: 'Calendar',
+    primary: true
   }
 ];

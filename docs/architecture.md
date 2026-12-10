@@ -28,12 +28,12 @@ omnitool/
 │   └── favicon.svg           # Icon tab trình duyệt đồng bộ với BrandLogo
 ├── src/
 │   ├── components/
-│   │   ├── tools/            # 8 module chứa toàn bộ 49 công cụ theo danh mục
+│   │   ├── tools/            # 8 module chứa toàn bộ 50 công cụ theo danh mục
 │   │   ├── BrandLogo.tsx     # Logo SVG thương hiệu Omni Tool
 │   │   ├── DynamicIcon.tsx   # Render icon động từ lucide-react kèm fallback chống crash
 │   │   ├── Header.tsx / Footer.tsx / Layout.tsx / SearchModal.tsx
 │   ├── data/
-│   │   └── tools.ts          # Danh mục (CATEGORIES) và metadata của 49 công cụ (TOOLS)
+│   │   └── tools.ts          # Danh mục (CATEGORIES) và metadata của 50 công cụ (TOOLS)
 │   └── pages/
 │       ├── HomePage.tsx      # Trang chủ lọc công cụ theo danh mục
 │       ├── CategoryPage.tsx  # Trang danh sách công cụ theo nhóm

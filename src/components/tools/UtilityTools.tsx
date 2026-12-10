@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, FileText, Percent, ListFilter, Type, Link as LinkIcon, Eraser, Scale, Calendar, Key, Palette, Code2, RefreshCw } from 'lucide-react';
+import { Copy, Check, FileText, Percent, ListFilter, Type, Link as LinkIcon, Eraser, Scale, Calendar, Key, Palette, Code2, RefreshCw, ExternalLink, Maximize2, Loader2 } from 'lucide-react';
 
 // 1. NUMBER TO WORDS (TIẾNG VIỆT)
 export const NumberToWordsTool: React.FC = () => {
@@ -767,6 +767,87 @@ export const JsonFormatterTool: React.FC = () => {
         className="w-full p-4 bg-slate-950 border border-slate-800 rounded-2xl text-emerald-300 font-mono text-xs focus:outline-none focus:border-emerald-500"
         placeholder="Dán mã JSON cần kiểm tra cú pháp và định dạng vào đây..."
       />
+    </div>
+  );
+};
+
+// 12. VIETNAMESE LUNAR CALENDAR (EMBEDDED FROM SHYLENIEN/PROJECTS/AMLICHVN)
+const AMLICH_EMBED_URL = 'https://shylenien.github.io/projects/amlichvn/?embed=1';
+const AMLICH_DIRECT_URL = 'https://shylenien.github.io/projects/amlichvn/';
+
+export const LunarCalendarTool: React.FC = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement && containerRef.current?.requestFullscreen) {
+        await containerRef.current.requestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen policy error
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="flex items-center gap-2.5">
+          <Calendar className="w-4 h-4 text-emerald-400" />
+          <span className="text-xs font-semibold text-slate-200">
+            Âm Lịch Việt Nam (Lịch tháng, Lịch năm, Đổi ngày, Ngày lễ &amp; Nhắc việc)
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => { setIsLoaded(false); setReloadKey(k => k + 1); }}
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 flex items-center gap-1.5"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Tải lại</span>
+          </button>
+          <button
+            onClick={toggleFullscreen}
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 flex items-center gap-1.5"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Toàn màn hình</span>
+          </button>
+          <a
+            href={AMLICH_DIRECT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Mở tab mới</span>
+          </a>
+        </div>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#090d16] min-h-[780px]"
+      >
+        {!isLoaded && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400 bg-[#090d16] z-10">
+            <Loader2 className="w-7 h-7 animate-spin text-emerald-400" />
+            <span className="text-xs">Đang tải Âm Lịch Việt Nam...</span>
+          </div>
+        )}
+        <iframe
+          key={reloadKey}
+          src={AMLICH_EMBED_URL}
+          title="Âm Lịch Việt Nam"
+          onLoad={() => setIsLoaded(true)}
+          className="w-full h-[780px] border-0 block bg-transparent"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 };
