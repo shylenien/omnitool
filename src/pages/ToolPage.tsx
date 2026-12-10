@@ -19,7 +19,7 @@ import {
 // Mouse tools
 import {
   MouseButtonsTool, DoubleClickTool, MouseCpsTool, MouseScrollTool,
-  PollingRateTool, MouseMovementTool, MouseAccuracyTool
+  PollingRateTool, MouseMovementTool, MouseAccuracyTool, MouseDpiTool
 } from '../components/tools/MouseTools';
 
 // Audio tools
@@ -97,6 +97,7 @@ export const ToolPage: React.FC = () => {
       case 'mouse/polling-rate': return <PollingRateTool />;
       case 'mouse/movement': return <MouseMovementTool />;
       case 'mouse/accuracy': return <MouseAccuracyTool />;
+      case 'mouse/dpi': return <MouseDpiTool />;
 
       // Audio
       case 'audio/microphone': return <MicrophoneTool />;

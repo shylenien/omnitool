@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mouse, RotateCcw, AlertTriangle, CheckCircle, Zap, Target, Gauge } from 'lucide-react';
+import { Mouse, RotateCcw, AlertTriangle, CheckCircle, Zap, Target, Gauge, Ruler, Info, Lock } from 'lucide-react';
 
 // 1. MOUSE BUTTONS TEST
 export const MouseButtonsTool: React.FC = () => {
@@ -560,6 +560,307 @@ export const MouseAccuracyTool: React.FC = () => {
             <div className="w-3 h-3 rounded-full bg-slate-950" />
           </div>
         )}
+      </div>
+    </div>
+  );
+};
+
+// 8. MOUSE DPI ANALYZER
+const STANDARD_DPIS = [400, 800, 1000, 1200, 1600, 2000, 2400, 3200, 4000, 4800, 6400, 8000, 12800, 16000, 25600];
+
+export const MouseDpiTool: React.FC = () => {
+  const [unit, setUnit] = useState<'cm' | 'inch'>('cm');
+  const [targetDistance, setTargetDistance] = useState<number>(5);
+  const [declaredDpi, setDeclaredDpi] = useState<number>(800);
+  const [gameSens, setGameSens] = useState<number>(1.0);
+
+  const [isLocked, setIsLocked] = useState(false);
+  const [isMeasuring, setIsMeasuring] = useState(false);
+  const [counts, setCounts] = useState({ dx: 0, dy: 0 });
+  const [history, setHistory] = useState<{ dpi: number; distPx: number; targetInch: number; time: string }[]>([]);
+
+  const lockAreaRef = useRef<HTMLDivElement>(null);
+  const countsRef = useRef({ dx: 0, dy: 0 });
+  const isMeasuringRef = useRef(false);
+
+  const targetInches = unit === 'inch' ? Math.max(0.1, targetDistance) : Math.max(0.1, targetDistance) / 2.54;
+
+  const totalPx = Math.round(Math.hypot(counts.dx, counts.dy));
+  const currentDpi = totalPx > 0 ? Math.round(totalPx / targetInches) : 0;
+
+  const nearestStandardDpi = currentDpi > 0
+    ? STANDARD_DPIS.reduce((prev, curr) => (Math.abs(curr - currentDpi) < Math.abs(prev - currentDpi) ? curr : prev))
+    : 0;
+
+  const deviationPct = currentDpi > 0 && declaredDpi > 0
+    ? (((currentDpi - declaredDpi) / declaredDpi) * 100).toFixed(1)
+    : null;
+
+  const effectiveDpi = currentDpi > 0 ? currentDpi : declaredDpi;
+  const eDpi = Math.round(effectiveDpi * gameSens);
+
+  useEffect(() => {
+    const onPointerLockChange = () => {
+      const locked = document.pointerLockElement === lockAreaRef.current;
+      setIsLocked(locked);
+      if (!locked && isMeasuringRef.current) {
+        isMeasuringRef.current = false;
+        setIsMeasuring(false);
+      }
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (document.pointerLockElement !== lockAreaRef.current || !isMeasuringRef.current) return;
+      countsRef.current.dx += e.movementX || 0;
+      countsRef.current.dy += e.movementY || 0;
+      setCounts({ ...countsRef.current });
+    };
+
+    const onMouseDown = (e: MouseEvent) => {
+      if (document.pointerLockElement !== lockAreaRef.current || e.button !== 0) return;
+      countsRef.current = { dx: 0, dy: 0 };
+      setCounts({ dx: 0, dy: 0 });
+      isMeasuringRef.current = true;
+      setIsMeasuring(true);
+    };
+
+    const onMouseUp = (e: MouseEvent) => {
+      if (document.pointerLockElement !== lockAreaRef.current || e.button !== 0) return;
+      if (!isMeasuringRef.current) return;
+      isMeasuringRef.current = false;
+      setIsMeasuring(false);
+
+      const finalPx = Math.hypot(countsRef.current.dx, countsRef.current.dy);
+      if (finalPx >= 10) {
+        const measured = Math.round(finalPx / targetInches);
+        setHistory(prev => [
+          {
+            dpi: measured,
+            distPx: Math.round(finalPx),
+            targetInch: Number(targetInches.toFixed(2)),
+            time: new Date().toLocaleTimeString(),
+          },
+          ...prev.slice(0, 7),
+        ]);
+      }
+    };
+
+    document.addEventListener('pointerlockchange', onPointerLockChange);
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mousedown', onMouseDown);
+    document.addEventListener('mouseup', onMouseUp);
+
+    return () => {
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('mouseup', onMouseUp);
+      if (document.pointerLockElement === lockAreaRef.current) {
+        document.exitPointerLock?.();
+      }
+    };
+  }, [targetInches]);
+
+  const activateLock = () => {
+    lockAreaRef.current?.requestPointerLock?.();
+  };
+
+  const resetAll = () => {
+    countsRef.current = { dx: 0, dy: 0 };
+    setCounts({ dx: 0, dy: 0 });
+    setHistory([]);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Calibration Config */}
+      <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="space-y-2">
+          <label className="text-xs font-semibold text-slate-300 block">1. Khoảng cách di chuột thực tế</label>
+          <div className="flex items-center gap-2">
+            <input
+              type="number"
+              min={0.5}
+              max={100}
+              step={0.5}
+              value={targetDistance}
+              onChange={e => setTargetDistance(Math.max(0.1, Number(e.target.value)))}
+              className="w-24 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500"
+            />
+            <div className="flex rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs">
+              <button
+                onClick={() => { setUnit('cm'); setTargetDistance(5); }}
+                className={`px-3 py-1 rounded-lg font-bold ${unit === 'cm' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`}
+              >
+                cm
+              </button>
+              <button
+                onClick={() => { setUnit('inch'); setTargetDistance(2); }}
+                className={`px-3 py-1 rounded-lg font-bold ${unit === 'inch' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`}
+              >
+                inch
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(unit === 'cm' ? [2.54, 5, 10] : [1, 2, 4]).map(v => (
+              <button
+                key={v}
+                onClick={() => setTargetDistance(v)}
+                className={`px-2 py-0.5 rounded text-[11px] font-mono border ${
+                  targetDistance === v
+                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                    : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
+                }`}
+              >
+                {v} {unit}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-xs font-semibold text-slate-300 block">2. DPI khai báo của chuột (để so sai số)</label>
+          <input
+            type="number"
+            min={100}
+            max={50000}
+            step={50}
+            value={declaredDpi}
+            onChange={e => setDeclaredDpi(Math.max(1, Number(e.target.value)))}
+            className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500"
+          />
+          <div className="flex flex-wrap gap-1.5">
+            {[400, 800, 1600, 3200].map(d => (
+              <button
+                key={d}
+                onClick={() => setDeclaredDpi(d)}
+                className={`px-2 py-0.5 rounded text-[11px] font-mono border ${
+                  declaredDpi === d
+                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                    : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
+                }`}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-xs font-semibold text-slate-300 block">3. Tính nhanh eDPI (Game FPS)</label>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-400 shrink-0">Sens:</span>
+            <input
+              type="number"
+              min={0.01}
+              max={100}
+              step={0.05}
+              value={gameSens}
+              onChange={e => setGameSens(Math.max(0.01, Number(e.target.value)))}
+              className="w-24 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500"
+            />
+            <div className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-cyan-400 flex-1 text-center">
+              eDPI: <strong>{eDpi}</strong>
+            </div>
+          </div>
+          <p className="text-[11px] text-slate-500">
+            eDPI = {effectiveDpi} × {gameSens}
+          </p>
+        </div>
+      </div>
+
+      {/* Interactive Pointer Lock Measurement Area */}
+      <div
+        ref={lockAreaRef}
+        onClick={!isLocked ? activateLock : undefined}
+        className={`relative h-72 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-6 text-center select-none transition-all ${
+          isMeasuring
+            ? 'bg-emerald-950/30 border-emerald-400 shadow-2xl shadow-emerald-500/10'
+            : isLocked
+            ? 'bg-[#0b1324] border-cyan-500/60 cursor-none'
+            : 'bg-[#090e1a] border-slate-700/80 hover:border-emerald-500/60 cursor-pointer'
+        }`}
+      >
+        <div className="space-y-3 max-w-md">
+          <div className="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider">
+            <Lock className={`w-4 h-4 ${isLocked ? 'text-emerald-400' : 'text-slate-500'}`} />
+            <span className={isLocked ? 'text-emerald-400 font-bold' : 'text-slate-400'}>
+              {isMeasuring
+                ? `Đang đo... Di chuyển đúng ${targetDistance} ${unit} rồi thả chuột`
+                : isLocked
+                ? 'Đã khóa con trỏ! Giữ CHUỘT TRÁI và kéo đúng khoảng cách, rồi thả ra (ESC để thoát)'
+                : 'Click vào vùng này để khóa con trỏ và bắt đầu đo DPI'}
+            </span>
+          </div>
+
+          <div className="text-6xl sm:text-7xl font-black font-mono text-white">
+            {currentDpi > 0 ? currentDpi : '--'} <span className="text-2xl text-emerald-400 font-normal">DPI</span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-slate-300">
+            <span>Tổng dịch chuyển: <strong className="text-white">{totalPx} px</strong></span>
+            <span>·</span>
+            <span>Mức chuẩn gần nhất: <strong className="text-cyan-400">{nearestStandardDpi || '--'} DPI</strong></span>
+            {deviationPct !== null && (
+              <>
+                <span>·</span>
+                <span className={Math.abs(Number(deviationPct)) <= 5 ? 'text-emerald-400' : 'text-amber-400'}>
+                  Sai lệch: <strong>{Number(deviationPct) > 0 ? `+${deviationPct}` : deviationPct}%</strong>
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+
+        {!isLocked && history.length > 0 && (
+          <button
+            onClick={e => {
+              e.stopPropagation();
+              resetAll();
+            }}
+            className="absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 flex items-center gap-1.5"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Xóa lịch sử</span>
+          </button>
+        )}
+      </div>
+
+      {/* History & Guide */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center gap-2 font-bold text-emerald-400">
+            <Info className="w-4 h-4" />
+            <span>Hướng dẫn đo DPI chuẩn xác nhất</span>
+          </div>
+          <ul className="list-disc list-inside space-y-1 text-slate-400 leading-relaxed">
+            <li>Đặt thước kẻ (hoặc dùng 2 điểm mốc cố định) sát cạnh chuột trên bàn di.</li>
+            <li>Click vào khung đo để bật chế độ khóa con trỏ (Pointer Lock), giữ chuột trái kéo thẳng đúng <strong>{targetDistance} {unit}</strong> rồi thả ra.</li>
+            <li>Để đo đúng DPI gốc của cảm biến, hãy giữ tốc độ chuột Windows ở mức <strong>6/11</strong> và tắt <em>Enhance pointer precision</em>.</li>
+          </ul>
+        </div>
+
+        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-bold text-slate-200 flex items-center gap-1.5">
+              <Ruler className="w-4 h-4 text-emerald-400" />
+              <span>Lịch sử các lần đo ({history.length})</span>
+            </span>
+          </div>
+          {history.length === 0 ? (
+            <p className="text-xs text-slate-500 py-3">Chưa có lượt đo nào. Kéo giữ chuột trái trong khung trên để đo.</p>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {history.map((h, i) => (
+                <div key={i} className="p-2.5 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+                  <div className="font-mono font-bold text-emerald-400 text-sm">{h.dpi} DPI</div>
+                  <div className="text-[10px] font-mono text-slate-400">{h.distPx} px / {h.targetInch}&quot;</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

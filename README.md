@@ -1,6 +1,6 @@
-# Omni Tool - 48 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by Hung Pham
+# Omni Tool - 49 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by Hung Pham
 
-Website kiểm tra thiết bị, màn hình, bàn phím (có Numpad), chuột, âm thanh, camera, hệ thống và bộ tiện ích trực tuyến với đầy đủ **48 công cụ**, xây dựng trên nền tảng **React 18 + Vite + Tailwind CSS + Lucide Icons**. Hoàn toàn không cần thiết bị tay cầm ngoại vi.
+Website kiểm tra thiết bị, màn hình, bàn phím (có Numpad), chuột, âm thanh, camera, hệ thống và bộ tiện ích trực tuyến với đầy đủ **49 công cụ**, xây dựng trên nền tảng **React 18 + Vite + Tailwind CSS + Lucide Icons**. Hoàn toàn không cần thiết bị tay cầm ngoại vi.
 
 ---
 
@@ -20,7 +20,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 
 ---
 
-## 🛠️ Trọn Bộ 48 Công Cụ Đã Hoàn Thiện
+## 🛠️ Trọn Bộ 49 Công Cụ Đã Hoàn Thiện
 
 ### 1. Màn hình (Screen - 11 tools)
 * `refresh-rate`: Đo tần số quét (Hz) màn hình thực tế bằng `requestAnimationFrame`.
@@ -42,7 +42,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 * `hold`: Đo chính xác thời gian nhấn giữ từng phím (ms).
 * `events`: Bảng theo dõi chuyên sâu sự kiện keydown / keyup (`code`, `key`, `keyCode`, `location`).
 
-### 3. Chuột (Mouse - 7 tools)
+### 3. Chuột (Mouse - 8 tools)
 * `buttons`: Kiểm tra chuột trái, phải, con lăn giữa và 2 nút hông (Back/Forward).
 * `double-click`: Đo thời gian phản hồi giữa các lần click, cảnh báo lỗi switch click đúp ngoài ý muốn.
 * `cps`: Đo tốc độ click chuột mỗi giây (Clicks Per Second: 1s, 5s, 10s).
@@ -50,6 +50,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 * `polling-rate`: Đo tần số gửi tín hiệu chuột (Hz: 125Hz, 500Hz, 1000Hz+).
 * `movement`: Vẽ và phân tích độ mượt đường đi của mắt đọc chuột quang.
 * `accuracy`: Trò chơi luyện phản xạ và đo độ chuẩn xác chuột (Aim Trainer).
+* `dpi`: Đo DPI thực tế của cảm biến chuột qua Pointer Lock, kiểm tra sai số và tính eDPI game.
 
 ### 4. Âm thanh (Audio - 5 tools)
 * `microphone`: Kiểm tra mức âm lượng nhận diện thực tế của Microphone (dB).

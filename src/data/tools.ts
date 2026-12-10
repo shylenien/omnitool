@@ -191,7 +191,7 @@ export const TOOLS: Tool[] = [
     icon: 'Terminal'
   },
 
-  // --- CHUỘT (7) ---
+  // --- CHUỘT (8) ---
   {
     id: 'mouse-buttons',
     slug: 'buttons',
@@ -256,6 +256,16 @@ export const TOOLS: Tool[] = [
     shortDesc: 'Trò chơi ngắm bắn mục tiêu (Aim Trainer) rèn luyện và đo độ chuẩn xác của chuột.',
     badge: '⊙',
     icon: 'Target'
+  },
+  {
+    id: 'mouse-dpi',
+    slug: 'dpi',
+    category: 'mouse',
+    title: 'Kiểm tra DPI chuột',
+    shortDesc: 'Đo DPI thực tế của cảm biến chuột qua Pointer Lock, kiểm tra sai số và tính eDPI game.',
+    badge: 'DPI',
+    icon: 'Ruler',
+    primary: true
   },
 
   // --- ÂM THANH (5) ---
